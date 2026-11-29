@@ -22,5 +22,13 @@ mvp_project.sim
 mvp_project.srcs
 mvp_project.xpr
 
+final_project.cache
+final_project.hw
+final_project.ip_user_files
+final_project.runs
+final_project.sim
+final_project.srcs
+final_project.xpr
+
 *.zip
 *.mp4
