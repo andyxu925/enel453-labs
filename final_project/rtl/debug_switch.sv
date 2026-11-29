@@ -22,7 +22,7 @@ module debug_module
                                >> REV_BITS;
     // TODO: add math to calculate error_internal
     // assign error_internal = ;
-    assign command_internal = (command * 3213) >>> 13;
+    assign command_internal = (command * 13'sd3213) >>> 4'd13;
 
     always_comb begin
         if (display_switch == 1'b0 && debug_switch == 2'b00) begin
