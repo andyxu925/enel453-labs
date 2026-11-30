@@ -1,6 +1,13 @@
-module integrator (
-    input  logic placeholder_input;
-    output logic placeholder_output;
+module integrator #(
+    parameter int IN_WIDTH  = 16,
+    parameter int KI_WIDTH  = 4
+) (
+    input  logic                        clk,
+    input  logic                        reset,
+    input  logic                        sample_tick,
+    input  logic        [KI_WIDTH-1:0]  ki_switches,
+    input  logic signed [IN_WIDTH:0]    error,
+    output logic signed [OUT_WIDTH-1:0] i_action
 );
 
 endmodule
