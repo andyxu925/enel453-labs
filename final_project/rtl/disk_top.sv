@@ -128,6 +128,7 @@ module disk_top
     input  logic                 step_down_button,
     input  logic [KP_WIDTH-1:0]  kp_switches,
     input  logic                 display_switch,
+    input  logic [1:0]           debug_switch,
     input  logic                 arm_switch,
     input  logic                 ch_a,
     input  logic                 ch_b,
@@ -157,6 +158,9 @@ module disk_top
     logic                             control_tick;
     logic                             pwm_tick;
     logic signed [POSITION_WIDTH-1:0] position;
+    logic signed [POSITION_WIDTH-1:0] setpoint;
+    logic signed [POSITION_WIDTH:0]   error;
+    logic signed [COMMAND_WIDTH-1:0]  command;
 
 
 
@@ -217,7 +221,10 @@ module disk_top
         .motor_en       (motor_en),
         .motor_in1      (motor_in1),
         .motor_in2      (motor_in2),
-        .position_output(position)
+        .position_output(position),
+        .setpoint_output(setpoint),
+        .error_output   (error),
+        .command_output (command)
     );
 
     //--------------------------------------------------------------------------
@@ -228,6 +235,10 @@ module disk_top
         .reset(reset),
         .position(position),
         .display_switch(display),
+        .setpoint(setpoint),
+        .error(error),
+        .command(command),
+        .debug_switch(debug_switch),
         .CA(CA), .CB(CB), .CC(CC), .CD(CD), .CE(CE), .CF(CF), .CG(CG), .DP(DP),
         .AN1(AN1), .AN2(AN2), .AN3(AN3), .AN4(AN4)
     );

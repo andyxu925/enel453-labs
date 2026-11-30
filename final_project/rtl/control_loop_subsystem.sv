@@ -14,7 +14,10 @@ module control_loop_subsystem
     output logic                                motor_en,
     output logic                                motor_in1,
     output logic                                motor_in2,
-    output logic signed [POSITION_WIDTH-1:0]    position_output
+    output logic signed [POSITION_WIDTH-1:0]    position_output,
+    output logic signed [POSITION_WIDTH-1:0]    setpoint_output,
+    output logic signed [POSITION_WIDTH:0]      error_output,
+    output logic signed [COMMAND_WIDTH-1:0]     command_output
 );
 
     logic signed [POSITION_WIDTH-1:0] position;
@@ -39,6 +42,7 @@ module control_loop_subsystem
         .step_down(step_down),        // debounced btnL
         .setpoint(setpoint)           // desired position, counts
     );
+    assign setpoint_output = setpoint;
 
     // Compare: command = Kp x (setpoint - position), limited to +/-255.
     // p_controller knows nothing about the disk (it is written to be reused
@@ -58,9 +62,10 @@ module control_loop_subsystem
         .reference(setpoint),         // desired position, counts
         .measured(position),          // measured position, counts
         .kp(kp),                      // gain from sw[3:0]
-        .error(),                     // setpoint - position: not needed here
+        .error(error_output),                     // setpoint - position: not needed here
         .p_action(command)            // -255 (full reverse) to +255 (full forward)
     );
+    assign command_output = command;
 
     // Drive: command -> L298N direction and PWM signals.
     motor_drive MOTOR_DRIVE (

@@ -5,6 +5,10 @@ module display_subsystem
     input  logic                             reset,
     input  logic signed [POSITION_WIDTH-1:0] position,
     input  logic                             display_switch,
+    input  logic signed [POSITION_WIDTH-1:0] setpoint,
+    input  logic signed [POSITION_WIDTH:0]   error,
+    input  logic signed [COMMAND_WIDTH-1:0]  command,
+    input  logic        [1:0]                debug_switch,
     output logic                             CA,
     output logic                             CB,
     output logic                             CC,
@@ -21,10 +25,12 @@ module display_subsystem
 
     localparam int REV_BITS = $clog2(COUNTS_PER_REV);
 
-    logic [DEGREES_WIDTH-1:0] degrees;
-    logic [REV_BITS-1:0]      display_data;
-    logic [15:0]              display_bcd;
-    logic [3:0]               digit_blank;
+    logic [DEGREES_WIDTH-1:0]   degrees;
+    logic [REV_BITS-1:0]        display_data;
+    logic [15:0]                display_bcd;
+    logic [3:0]                 digit_blank;
+    logic [POSITION_WIDTH-1:0]  mag_out;
+    logic                       sign_out;
 
     position_to_degrees POSITION_TO_DEGREES (
         .position       (position),
@@ -36,13 +42,25 @@ module display_subsystem
         .degrees        (degrees),
         .display_switch (display_switch),
         .display_data   (display_data),
+        .digit_blank    ()
+    );
+
+    debug_module DEBUG_MODULE (
+        .display_switch (display_switch),
+        .display_data   (display_data),
+        .setpoint       (setpoint),
+        .error          (error),
+        .command        (command),
+        .debug_switch   (debug_switch),
+        .mag_out        (mag_out),
+        .sign_out       (sign_out),
         .digit_blank    (digit_blank)
     );
 
     bin_to_bcd BIN_TO_BCD (
         .clk      (clk),
         .reset    (reset),
-        .bin_in   (16'(display_data)),
+        .bin_in   (16'(mag_out)),
         .bcd_out  (display_bcd)
     );
 
