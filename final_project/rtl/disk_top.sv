@@ -127,6 +127,8 @@ module disk_top
     input  logic                 step_up_button,
     input  logic                 step_down_button,
     input  logic [KP_WIDTH-1:0]  kp_switches,
+    input  logic [KP_WIDTH-1:0]  ki_switches,
+    input  logic                 anti_windup_switch,
     input  logic                 display_switch,
     input  logic                 arm_switch,
     input  logic                 ch_a,
@@ -150,6 +152,8 @@ module disk_top
     logic                             encoder_a;
     logic                             encoder_b;
     logic        [KP_WIDTH-1:0]       kp;
+    logic        [KP_WIDTH-1:0]       ki;
+    logic                             anti_windup;
     logic                             display;
     logic                             arm;
     logic                             step_up;
@@ -177,6 +181,10 @@ module disk_top
         .encoder_b(encoder_b),
         .kp_switches(kp_switches),
         .kp(kp),
+        .ki_switches(ki_switches),
+        .ki(ki),
+        .anti_windup_switch(anti_windup_switch),
+        .anti_windup(anti_windup),
         .display_switch(display_switch),
         .display(display),
         .arm_switch(arm_switch),

@@ -9,6 +9,8 @@ module input_conditioning
     input  logic ch_a,
     input  logic ch_b,
     input  logic [KP_WIDTH-1:0] kp_switches,
+    input  logic [KP_WIDTH-1:0] ki_switches,
+    input  logic anti_windup_switch,
     input  logic display_switch,
     input  logic arm_switch,
     input  logic step_up_button,
@@ -17,12 +19,15 @@ module input_conditioning
     output logic encoder_a,
     output logic encoder_b,
     output logic [KP_WIDTH-1:0] kp,
+    output logic [KP_WIDTH-1:0] ki,
+    output logic anti_windup,
     output logic display,
     output logic arm,
     output logic step_up,
     output logic step_down
 );
 
+    // TODO: add ki_switches and anti_windup_switch to be synchronized
     synchronizer_subsystem SYNCHRONIZER (
         .clk             (clk),
         .reset_button    (reset_button),
