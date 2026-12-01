@@ -27,7 +27,7 @@ module integrator #(
     end
 
     always_ff @(posedge clk) begin
-        if (reset || !integral_switch) begin
+        if (reset || ki_switches == '0 || integral_switch == 0) begin
             accum <= '0;
         end
         else if (sample_tick) begin
