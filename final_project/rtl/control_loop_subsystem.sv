@@ -9,6 +9,7 @@ module control_loop_subsystem
     input  logic                                step_down,
     input  logic                                control_tick,
     input  logic        [KP_WIDTH-1:0]          kp,
+    input  logic        [KP_WIDTH-1:0]          ki,
     input  logic                                arm,
     input  logic                                pwm_tick,
     output logic                                motor_en,
@@ -48,9 +49,9 @@ module control_loop_subsystem
         .IN_WIDTH(POSITION_WIDTH),    // setpoint and position: 16 bits
         .KP_WIDTH(KP_WIDTH),          // kp: 4 bits, 0 to 15
         .FRAC_BITS(0),                // Kp is a whole number
-        .OUT_WIDTH(COMMAND_WIDTH),    // command: 9 bits
-        .OUT_MAX(),        // +255: full power forward
-        .OUT_MIN()        // -255: full power reverse
+        .OUT_WIDTH(),                 // (DEFAULTED FOR PI) command: 9 bits
+        .OUT_MAX(),                   // (DEFAULTED FOR PI) +255: full power forward
+        .OUT_MIN()                    // (DEFAULTED FOR PI) -255: full power reverse
     ) P_CONTROLLER (
         .clk(clk),                    // system clock
         .reset(reset),                // synchronous reset: command = 0
@@ -58,8 +59,32 @@ module control_loop_subsystem
         .reference(setpoint),         // desired position, counts
         .measured(position),          // measured position, counts
         .kp(kp),                      // gain from sw[3:0]
-        .error(),                     // setpoint - position: not needed here
-        .p_action(command)            // -255 (full reverse) to +255 (full forward)
+        .error(error),                // setpoint - position: not needed here
+        .p_action(p_action)           // -255 (full reverse) to +255 (full forward)
+    );
+
+    // TODO: update when integrator.sv is finished
+    integrator INTEGRATOR (
+        .clk(clk),
+        .reset(reset),
+        .sample_tick(control_tick),
+        .ki_switches(ki),
+        .error(error),
+        .integral_switch(arm),
+        .anti_windup(), // add anti_windup switch sw[11]
+        .i_action(i_action)
+    );
+
+    // TODO: check bit lengths
+    logic [POSITION_WIDTH:0]                error;
+    logic [(POSITION_WIDTH+KP_WIDTH+2):0]   p_action;
+    logic [(POSITION_WIDTH+KP_WIDTH+2):0]   i_action;
+
+    // TODO: update when sum_and_clamp.sv is finished
+    sum_and_clamp SUM_AND_CLAMP (
+        .p_action(p_action),
+        .i_action(i_action),
+        .command(command)
     );
 
     // Drive: command -> L298N direction and PWM signals.

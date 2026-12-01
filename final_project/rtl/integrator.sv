@@ -31,7 +31,7 @@ module integrator #(
             accum <= '0;
         end
         else if (sample_tick) begin
-            accum <= accum + ACC_WIDTH'(ki_error)
+            accum <= accum + ACC_WIDTH'(ki_error);
         end
     end
 
