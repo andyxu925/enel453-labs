@@ -2,7 +2,7 @@ module integrator #(
     parameter int IN_WIDTH  = 16,
     parameter int KI_WIDTH  = 4,
     parameter int OUT_WIDTH = 16,
-    parameter int I_SCALED = 16
+    parameter int I_SCALED  = 16
 ) (
     input  logic                        clk,
     input  logic                        reset,
