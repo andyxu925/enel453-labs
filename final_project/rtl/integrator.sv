@@ -1,23 +1,38 @@
 module integrator #(
     parameter int IN_WIDTH  = 16,
-    parameter int KI_WIDTH  = 4
+    parameter int KI_WIDTH  = 4,
+    parameter int OUT_WIDTH = 16,
+    parameter int I_SCALED = 16
 ) (
     input  logic                        clk,
     input  logic                        reset,
     input  logic                        sample_tick,
     input  logic        [KI_WIDTH-1:0]  ki_switches,
     input  logic signed [IN_WIDTH:0]    error,
+    input  logic                        integral_switch,
+    input  logic                        anti_windup,
     output logic signed [OUT_WIDTH-1:0] i_action
 );
-parameter int N = 256; 
-parameter int ACC_WIDTH  = (IN_WIDTH + KI_WIDTH + 1) + $clog2(N);
-logic signed [ACC_WIDTH:0] accum;
+
+parameter int N              = 256; 
+parameter int ACC_WIDTH      = (IN_WIDTH + KI_WIDTH + 1) + $clog2(N);
+parameter int KI_ERROR_WIDTH = IN_WIDTH + KI_WIDTH + 2;
+
+logic signed [ACC_WIDTH-1:0]      accum;
+logic signed [KI_ERROR_WIDTH-1:0] ki_error;
+
+always_comb begin
+    ki_error = $signed({1'b0, ki_switches}) * error;
+end
 
 always_ff @(posedge clk) begin
-    if (reset) begin
-        
+    if (reset || !integral_switch) begin
+        accum <= '0;
     end
-    else if 
+    else if (sample_tick) begin
+        accum <= accum + ACC_WIDTH'(ki_error)
+    end
+
 end
 
 endmodule
