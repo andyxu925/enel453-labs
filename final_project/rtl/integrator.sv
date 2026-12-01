@@ -9,11 +9,12 @@ module integrator #(
     input  logic                        sample_tick,
     input  logic        [KI_WIDTH-1:0]  ki_switches,
     input  logic signed [IN_WIDTH:0]    error,
-    input  logic                        integral_switch,
+    input  logic                        integral_switch, // arm_switch
     input  logic                        anti_windup,
     output logic signed [OUT_WIDTH-1:0] i_action
 );
 
+    // N to calculate bit length
     parameter int N              = 256; 
     parameter int ACC_WIDTH      = (IN_WIDTH + KI_WIDTH + 1) + $clog2(N);
     parameter int KI_ERROR_WIDTH = IN_WIDTH + KI_WIDTH + 2;
@@ -32,7 +33,6 @@ module integrator #(
         else if (sample_tick) begin
             accum <= accum + ACC_WIDTH'(ki_error)
         end
-
-end
+    end
 
 endmodule

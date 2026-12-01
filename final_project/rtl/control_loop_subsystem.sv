@@ -49,8 +49,8 @@ module control_loop_subsystem
         .KP_WIDTH(KP_WIDTH),          // kp: 4 bits, 0 to 15
         .FRAC_BITS(0),                // Kp is a whole number
         .OUT_WIDTH(COMMAND_WIDTH),    // command: 9 bits
-        .OUT_MAX(COMMAND_MAX),        // +255: full power forward
-        .OUT_MIN(-COMMAND_MAX)        // -255: full power reverse
+        .OUT_MAX(),        // +255: full power forward
+        .OUT_MIN()        // -255: full power reverse
     ) P_CONTROLLER (
         .clk(clk),                    // system clock
         .reset(reset),                // synchronous reset: command = 0
