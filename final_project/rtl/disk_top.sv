@@ -220,6 +220,8 @@ module disk_top
         .step_down      (step_down),
         .control_tick   (control_tick),
         .kp             (kp),
+        .ki             (ki),
+        .anti_windup    (anti_windup),
         .arm            (arm),
         .pwm_tick       (pwm_tick),
         .motor_en       (motor_en),

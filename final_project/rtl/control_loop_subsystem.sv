@@ -9,6 +9,8 @@ module control_loop_subsystem
     input  logic                                step_down,
     input  logic                                control_tick,
     input  logic        [KP_WIDTH-1:0]          kp,
+    input  logic        [KP_WIDTH-1:0]          ki,
+    input  logic                                anti_windup,
     input  logic                                arm,
     input  logic                                pwm_tick,
     output logic                                motor_en,
@@ -41,7 +43,9 @@ module control_loop_subsystem
     );
 
     // ADDED FOR FINAL PROJECT E4
+    logic signed [31:0] error;
     logic signed [31:0] p_action;
+    logic signed [31:0] i_action;
 
     // Compare: command = Kp x (setpoint - position), limited to +/-255.
     // p_controller knows nothing about the disk (it is written to be reused
@@ -62,14 +66,24 @@ module control_loop_subsystem
         .reference(setpoint),         // desired position, counts
         .measured(position),          // measured position, counts
         .kp(kp),                      // gain from sw[3:0]
-        .error(),                     // setpoint - position: not needed here
+        .error(error),                     // setpoint - position: not needed here
         .p_action(p_action)            // -255 (full reverse) to +255 (full forward)
+    );
+
+    integrator I (
+        .clk(clk),
+        .reset(reset),
+        .sample_tick(control_tick),
+        .error(error),
+        .ki(ki),
+        .i_action(i_action)
     );
 
     sum_and_clamp SAC (
         .clk(clk),
         .reset(reset),
         .p_action(p_action),
+        .i_action(i_action),
         .command(command)
     );
 
