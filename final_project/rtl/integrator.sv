@@ -34,17 +34,7 @@ module integrator #(
         if (reset || ki_switches == '0 || integral_switch == 0) begin
             accum <= '0;
         end else if (sample_tick) begin
-            if (anti_windup) begin
-                if (command > 0 && pos_exceed == 1) begin
-                    accum <= accum;
-                end else if (error < 0 && neg_exceed == 1) begin
-                    accum <= accum;
-                end else begin
-                    accum <= accum + ACC_WIDTH'(ki_error);
-                end
-            end else begin
-                accum <= accum + ACC_WIDTH'(ki_error);
-            end
+            accum <= accum + ACC_WIDTH'(ki_error);
         end
     end
 
