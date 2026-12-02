@@ -29,7 +29,7 @@ module integrator #(
         ki_error = $signed({1'b0, ki_switches}) * error;
     end
 
-    // TODO: add anti-windiup functionality
+    // TODO: add anti-windup functionality
     always_ff @(posedge clk) begin
         if (reset || ki_switches == '0 || integral_switch == 0) begin
             accum <= '0;
