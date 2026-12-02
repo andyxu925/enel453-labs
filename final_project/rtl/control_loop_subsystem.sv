@@ -81,7 +81,10 @@ module control_loop_subsystem
         .error(error),
         .integral_switch(arm),
         .anti_windup(anti_windup), // add anti_windup switch sw[11]
-        .i_action(i_action)
+        .i_action(i_action),
+        .command(command),
+        .pos_exceed(pos_exceed),
+        .neg_exceed(neg_exceed)
     );
 
     // TODO: update when sum_and_clamp.sv is finished

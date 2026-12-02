@@ -12,6 +12,8 @@ module integrator #(
     input  logic                        integral_switch, // arm_switch
     input  logic                        anti_windup,
     input  logic                        command,
+    input  logic                        pos_exceed,
+    input  logic                        neg_exceed,
     output logic signed [OUT_WIDTH-1:0] i_action
 );
 
@@ -27,6 +29,7 @@ module integrator #(
         ki_error = $signed({1'b0, ki_switches}) * error;
     end
 
+    // TODO: add anti-windiup functionality
     always_ff @(posedge clk) begin
         if (reset || ki_switches == '0 || integral_switch == 0) begin
             accum <= '0;
