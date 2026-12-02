@@ -29,7 +29,7 @@ module tb_sum_and_clamp;
             p_action = i;
             i_action = i;
             sum = p_action + i_action;
-            #1;
+            #13;
             if (sum > COMMAND_MAX) begin
                 expected = COMMAND_MAX;
             end else if (sum < -COMMAND_MAX) begin
