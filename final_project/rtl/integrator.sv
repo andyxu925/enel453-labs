@@ -1,4 +1,6 @@
-module integrator #(
+module integrator
+    import disk_pkg::*;
+#(
     parameter int IN_WIDTH  = 16,
     parameter int KI_WIDTH  = 4,
     parameter int OUT_WIDTH = 16,
