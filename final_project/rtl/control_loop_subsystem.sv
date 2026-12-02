@@ -40,6 +40,9 @@ module control_loop_subsystem
         .setpoint(setpoint)           // desired position, counts
     );
 
+    // ADDED FOR FINAL PROJECT E4
+    logic signed [31:0] p_action;
+
     // Compare: command = Kp x (setpoint - position), limited to +/-255.
     // p_controller knows nothing about the disk (it is written to be reused
     // unchanged, for example inside a PI controller), so the disk's sizes and
@@ -48,9 +51,10 @@ module control_loop_subsystem
         .IN_WIDTH(POSITION_WIDTH),    // setpoint and position: 16 bits
         .KP_WIDTH(KP_WIDTH),          // kp: 4 bits, 0 to 15
         .FRAC_BITS(0),                // Kp is a whole number
-        .OUT_WIDTH(COMMAND_WIDTH),    // command: 9 bits
-        .OUT_MAX(COMMAND_MAX),        // +255: full power forward
-        .OUT_MIN(-COMMAND_MAX)        // -255: full power reverse
+        // DEFAULTED FOR FINAL PROJECT E4
+        .OUT_WIDTH(),                 // command: 9 bits
+        .OUT_MAX(),                   // +255: full power forward
+        .OUT_MIN()                    // -255: full power reverse
     ) P_CONTROLLER (
         .clk(clk),                    // system clock
         .reset(reset),                // synchronous reset: command = 0
@@ -59,7 +63,14 @@ module control_loop_subsystem
         .measured(position),          // measured position, counts
         .kp(kp),                      // gain from sw[3:0]
         .error(),                     // setpoint - position: not needed here
-        .p_action(command)            // -255 (full reverse) to +255 (full forward)
+        .p_action(p_action)            // -255 (full reverse) to +255 (full forward)
+    );
+
+    sum_and_clamp SAC (
+        .clk(clk),
+        .reset(reset),
+        .p_action(p_action),
+        .command(command)
     );
 
     // Drive: command -> L298N direction and PWM signals.
