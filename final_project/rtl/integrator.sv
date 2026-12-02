@@ -4,17 +4,17 @@ module integrator #(
     parameter int OUT_WIDTH = 16,
     parameter int I_SCALED  = 16
 ) (
-    input  logic                        clk,
-    input  logic                        reset,
-    input  logic                        sample_tick,
-    input  logic        [KI_WIDTH-1:0]  ki_switches,
-    input  logic signed [IN_WIDTH:0]    error,
-    input  logic                        integral_switch, // arm_switch
-    input  logic                        anti_windup,
-    input  logic                        command,
-    input  logic                        pos_exceed,
-    input  logic                        neg_exceed,
-    output logic signed [OUT_WIDTH-1:0] i_action
+    input  logic                            clk,
+    input  logic                            reset,
+    input  logic                            sample_tick,
+    input  logic        [KI_WIDTH-1:0]      ki_switches,
+    input  logic signed [IN_WIDTH:0]        error,
+    input  logic                            integral_switch, // arm_switch
+    input  logic                            anti_windup,
+    input  logic signed [COMMAND_WIDTH-1:0] command,
+    input  logic                            pos_exceed,
+    input  logic                            neg_exceed,
+    output logic signed [OUT_WIDTH-1:0]     i_action
 );
 
     // N to calculate bit length
