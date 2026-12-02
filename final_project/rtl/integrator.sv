@@ -11,13 +11,14 @@ module integrator #(
     input  logic signed [IN_WIDTH:0]    error,
     input  logic                        integral_switch, // arm_switch
     input  logic                        anti_windup,
+    input  logic                        command,
     output logic signed [OUT_WIDTH-1:0] i_action
 );
 
     // N to calculate bit length
-    parameter int N              = 256; 
-    parameter int ACC_WIDTH      = (IN_WIDTH + KI_WIDTH + 1) + $clog2(N);
-    parameter int KI_ERROR_WIDTH = IN_WIDTH + KI_WIDTH + 2;
+    localparam int N              = 256; 
+    localparam int ACC_WIDTH      = (IN_WIDTH + KI_WIDTH + 1) + $clog2(N);
+    localparam int KI_ERROR_WIDTH = IN_WIDTH + KI_WIDTH + 2;
 
     logic signed [ACC_WIDTH-1:0]      accum;
     logic signed [KI_ERROR_WIDTH-1:0] ki_error;

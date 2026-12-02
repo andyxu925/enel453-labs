@@ -10,6 +10,7 @@ module control_loop_subsystem
     input  logic                                control_tick,
     input  logic        [KP_WIDTH-1:0]          kp,
     input  logic        [KP_WIDTH-1:0]          ki,
+    input  logic                                anti_windup,
     input  logic                                arm,
     input  logic                                pwm_tick,
     output logic                                motor_en,
@@ -41,6 +42,14 @@ module control_loop_subsystem
         .setpoint(setpoint)           // desired position, counts
     );
 
+
+    // TODO: check bit lengths
+    logic [POSITION_WIDTH:0]                error;
+    logic [(POSITION_WIDTH+KP_WIDTH+2):0]   p_action;
+    logic [(POSITION_WIDTH+KP_WIDTH+2):0]   i_action;
+    logic                                   pos_exceed;
+    logic                                   neg_exceed;
+
     // Compare: command = Kp x (setpoint - position), limited to +/-255.
     // p_controller knows nothing about the disk (it is written to be reused
     // unchanged, for example inside a PI controller), so the disk's sizes and
@@ -71,20 +80,17 @@ module control_loop_subsystem
         .ki_switches(ki),
         .error(error),
         .integral_switch(arm),
-        .anti_windup(), // add anti_windup switch sw[11]
+        .anti_windup(anti_windup), // add anti_windup switch sw[11]
         .i_action(i_action)
     );
-
-    // TODO: check bit lengths
-    logic [POSITION_WIDTH:0]                error;
-    logic [(POSITION_WIDTH+KP_WIDTH+2):0]   p_action;
-    logic [(POSITION_WIDTH+KP_WIDTH+2):0]   i_action;
 
     // TODO: update when sum_and_clamp.sv is finished
     sum_and_clamp SUM_AND_CLAMP (
         .p_action(p_action),
         .i_action(i_action),
-        .command(command)
+        .command(command),
+        .pos_exceed(pos_exceed),
+        .neg_exceed(neg_exceed)
     );
 
     // Drive: command -> L298N direction and PWM signals.
