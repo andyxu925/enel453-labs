@@ -86,6 +86,8 @@ module control_loop_subsystem
 
     // TODO: update when sum_and_clamp.sv is finished
     sum_and_clamp SUM_AND_CLAMP (
+        .clk(clk),
+        .reset(reset),
         .p_action(p_action),
         .i_action(i_action),
         .command(command),
