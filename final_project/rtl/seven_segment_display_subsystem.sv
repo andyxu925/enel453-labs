@@ -64,6 +64,8 @@ module seven_segment_display_subsystem (
     input  logic [3:0] digit4,
     input  logic [3:0] decimal_point,
     input  logic [3:0] digit_blank,      // ADDED for the disk project
+    // ADDED for final project, E1
+    input  logic       sign_out,
     output logic       CA, CB, CC, CD, CE, CF, CG,
     output logic       DP,
     output logic       AN1, AN2, AN3, AN4
@@ -73,6 +75,15 @@ module seven_segment_display_subsystem (
     logic [3:0] an_outputs;
     logic [3:0] digit_value;
     logic       digit_dp;
+    // ADDED for final project, E1
+    logic       CA_int;
+    logic       CB_int;
+    logic       CC_int;
+    logic       CD_int;
+    logic       CE_int;
+    logic       CF_int;
+    logic       CG_int;
+    logic       DP_int;
 
     // Turn the four digits on one at a time (about 763 Hz per digit).
     seven_segment_digit_selector DIGIT_SELECTOR (
@@ -94,18 +105,40 @@ module seven_segment_display_subsystem (
         .dp(digit_dp)                   // decimal point of the digit that is on
     );
 
+    always_comb begin
+        if (sign_out == 1 && digit_select == 4'b1000) begin
+            CA = 1;
+            CB = 1;
+            CC = 1;
+            CD = 1;
+            CE = 1;
+            CF = 1;
+            CG = 0;
+            DP = 1;
+        end else begin
+            CA = CA_int;
+            CB = CB_int;
+            CC = CC_int;
+            CD = CD_int;
+            CE = CE_int;
+            CF = CF_int;
+            CG = CG_int;
+            DP = DP_int;
+        end
+    end
+
     // Draw the selected value on the shared segment wires.
     seven_segment_decoder SEGMENT_DECODER (
         .data(digit_value),             // value to draw, 0 to F
         .dp_in(digit_dp),               // 1 = decimal point on
-        .CA(CA),                        // segment outputs (active low)
-        .CB(CB),
-        .CC(CC),
-        .CD(CD),
-        .CE(CE),
-        .CF(CF),
-        .CG(CG),
-        .DP(DP)                         // decimal point output (active low)
+        .CA(CA_int),                        // segment outputs (active low)
+        .CB(CB_int),
+        .CC(CC_int),
+        .CD(CD_int),
+        .CE(CE_int),
+        .CF(CF_int),
+        .CG(CG_int),
+        .DP(DP_int)                         // decimal point output (active low)
     );
 
     // One anode per digit: AN1 is the rightmost digit. A blanked digit keeps

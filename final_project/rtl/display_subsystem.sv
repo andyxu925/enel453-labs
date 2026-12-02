@@ -73,6 +73,7 @@ module display_subsystem
         .digit4         (display_bcd[15:12]),
         .decimal_point  (4'b0000),
         .digit_blank    (digit_blank),
+        .sign_out       (sign_out),
         .CA             (CA),
         .CB             (CB),
         .CC             (CC),
