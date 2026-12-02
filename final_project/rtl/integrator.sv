@@ -35,4 +35,6 @@ module integrator #(
         end
     end
 
+    assign i_action = accum >> 6;
+
 endmodule
