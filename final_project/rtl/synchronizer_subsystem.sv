@@ -10,6 +10,10 @@ module synchronizer_subsystem
     output logic                  encoder_b,
     input  logic [KP_WIDTH-1:0]   kp_switches,
     output logic [KP_WIDTH-1:0]   kp,
+    input  logic [KP_WIDTH-1:0]   ki_switches,
+    output logic [KP_WIDTH-1:0]   ki,
+    input  logic                  anti_windup_switch,
+    output logic                  anti_windup,
     input  logic                  display_switch,
     output logic                  display,
     input  logic                  arm_switch,
@@ -51,6 +55,24 @@ module synchronizer_subsystem
         .clk(clk),                    // system clock
         .d(kp_switches),              // sw[3:0]
         .q(kp)                        // synchronized gain, 0 to 15
+    );
+
+    // Gain switches, all four bits in one synchronizer.
+    synchronizer #(
+        .WIDTH(KP_WIDTH)              // 4 switches
+    ) KI_SYNC (
+        .clk(clk),                    // system clock
+        .d(ki_switches),              // sw[3:0]
+        .q(ki)                        // synchronized gain, 0 to 15
+    );
+
+    // Anti-windup switch
+    synchronizer #(
+        .WIDTH(1)
+    ) ANTI_WINDUP_SWITCH (
+        .clk(clk),
+        .d(anti_windup_switch),
+        .q(anti_windup)
     );
 
     // Display switch

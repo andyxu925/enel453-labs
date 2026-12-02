@@ -29,19 +29,23 @@ module input_conditioning
 
     // TODO: add ki_switches and anti_windup_switch to be synchronized
     synchronizer_subsystem SYNCHRONIZER (
-        .clk             (clk),
-        .reset_button    (reset_button),
-        .reset           (reset),
-        .ch_a            (ch_a),
-        .encoder_a       (encoder_a),
-        .ch_b            (ch_b),
-        .encoder_b       (encoder_b),
-        .kp_switches     (kp_switches),
-        .kp              (kp),
-        .display_switch  (display_switch),
-        .display         (display),
-        .arm_switch      (arm_switch),
-        .arm             (arm)
+        .clk                (clk),
+        .reset_button       (reset_button),
+        .reset              (reset),
+        .ch_a               (ch_a),
+        .encoder_a          (encoder_a),
+        .ch_b               (ch_b),
+        .encoder_b          (encoder_b),
+        .kp_switches        (kp_switches),
+        .kp                 (kp),
+        .ki_switches        (ki_switches),
+        .ki                 (ki),
+        .anti_windup_switch (anti_windup_switch),
+        .anti_windup        (anti_windup),
+        .display_switch     (display_switch),
+        .display            (display),
+        .arm_switch         (arm_switch),
+        .arm                (arm)
     );
 
     debounce_subsystem #(
