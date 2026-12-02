@@ -70,7 +70,6 @@ module control_loop_subsystem
         .p_action(p_action)           // -255 (full reverse) to +255 (full forward)
     );
 
-    // TODO: update when integrator.sv is finished
     integrator INTEGRATOR (
         .clk(clk),
         .reset(reset),
@@ -85,7 +84,7 @@ module control_loop_subsystem
         .neg_exceed(neg_exceed)
     );
 
-    // TODO: update when sum_and_clamp.sv is finished
+    // TODO: update ports when sum_and_clamp.sv is finished
     sum_and_clamp SUM_AND_CLAMP (
         .clk(clk),
         .reset(reset),
