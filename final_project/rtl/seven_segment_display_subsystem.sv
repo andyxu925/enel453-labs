@@ -64,8 +64,7 @@ module seven_segment_display_subsystem (
     input  logic [3:0] digit4,
     input  logic [3:0] decimal_point,
     input  logic [3:0] digit_blank,      // ADDED for the disk project
-    // ADDED for final project, E1
-    input  logic       sign_out,
+    input  logic       sign_out,         // ADDED for final project, E1
     output logic       CA, CB, CC, CD, CE, CF, CG,
     output logic       DP,
     output logic       AN1, AN2, AN3, AN4
@@ -75,6 +74,7 @@ module seven_segment_display_subsystem (
     logic [3:0] an_outputs;
     logic [3:0] digit_value;
     logic       digit_dp;
+
     // ADDED for final project, E1
     logic       CA_int;
     logic       CB_int;
@@ -105,6 +105,7 @@ module seven_segment_display_subsystem (
         .dp(digit_dp)                   // decimal point of the digit that is on
     );
 
+    // ADDED for final project, E1
     always_comb begin
         if (sign_out == 1 && digit_select == 4'b1000) begin
             CA = 1;
