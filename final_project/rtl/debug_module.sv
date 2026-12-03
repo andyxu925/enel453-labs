@@ -67,8 +67,10 @@ module debug_module
         if (display_switch == 1'b0 && debug_switch == 2'b00) begin
             digit_blank = 4'b1000;
         end
-        // If the selected mode value is positive, blank the leftmost digit
-        else if (sign_out == 0) begin
+        // If the selected mode value is positive
+        // and we are not showing counts
+        // blank the leftmost digit
+        else if (sign_out == 0 && display_switch != 1'b1) begin
             digit_blank = 4'b1000;
         end
         else begin

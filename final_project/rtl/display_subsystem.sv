@@ -37,7 +37,7 @@ module display_subsystem
         .degrees        (degrees)
     );
 
-    display_switch DISPLAY_SWITCH (
+    display_module DISPLAY_MODULE (
         .position       (position),
         .degrees        (degrees),
         .display_switch (display_switch),
