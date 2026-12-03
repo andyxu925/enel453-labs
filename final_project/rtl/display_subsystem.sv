@@ -46,6 +46,8 @@ module display_subsystem
     );
 
     debug_module DEBUG_MODULE (
+        .clk            (clk),
+        .reset          (reset),
         .display_switch (display_switch),
         .display_data   (display_data),
         .setpoint       (setpoint),
