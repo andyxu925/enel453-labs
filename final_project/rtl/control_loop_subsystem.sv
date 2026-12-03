@@ -43,9 +43,9 @@ module control_loop_subsystem
     );
 
     // ADDED FOR FINAL PROJECT E4
-    logic signed [31:0] error;
-    logic signed [31:0] p_action;
-    logic signed [31:0] i_action;
+    logic signed [IN_WIDTH:0] error;
+    logic signed [(POSITION_WIDTH + KP_WIDTH + 1):0] p_action;
+    logic signed [(POSITION_WIDTH + KP_WIDTH + 1):0] i_action;
 
     // Compare: command = Kp x (setpoint - position), limited to +/-255.
     // p_controller knows nothing about the disk (it is written to be reused
