@@ -56,6 +56,13 @@ module control_loop_subsystem
         .running(running)
     );
 
+    setpoint_mux SETPOINT_MUX (
+        .s1(setpoint_control_out),
+        .s2(setpoint_sequence_out),
+        .sel(running),
+        .sp_out(setpoint)
+    );
+
     // Compare: command = Kp x (setpoint - position), limited to +/-255.
     // p_controller knows nothing about the disk (it is written to be reused
     // unchanged, for example inside a PI controller), so the disk's sizes and
