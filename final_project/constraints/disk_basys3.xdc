@@ -24,6 +24,7 @@ create_clock -name sys_clk -period 10.000 [get_ports clk]
 set_property -dict { PACKAGE_PIN U18 IOSTANDARD LVCMOS33 } [get_ports reset_button]      ;# btnC
 set_property -dict { PACKAGE_PIN W19 IOSTANDARD LVCMOS33 } [get_ports step_down_button]  ;# btnL
 set_property -dict { PACKAGE_PIN T17 IOSTANDARD LVCMOS33 } [get_ports step_up_button]    ;# btnR
+set_property -dict { PACKAGE_PIN T18 IOSTANDARD LVCMOS33 } [get_ports sequence_button]   ;# btnU
 
 ##------------------------------------------------------------------------------
 ## Slide switches (1 = up)
