@@ -4,13 +4,15 @@ module tb_debug_module;
 
     import disk_pkg::*;
 
+    localparam int REV_BITS  = $clog2(COUNTS_PER_REV);
+
     logic clk   = '0;
     logic reset = '0;
 
     logic signed [POSITION_WIDTH-1:0]           position       = '0;
     logic        [DEGREES_WIDTH-1:0]            degrees        = '0;
     logic                                       display_switch = '0;
-    logic        [$clog2(COUNTS_PER_REV)-1:0]   display_data   = '0;
+    logic        [REV_BITS-1:0]                 display_data   = '0;
     logic signed [POSITION_WIDTH-1:0]           setpoint       = '0;
     logic signed [POSITION_WIDTH:0]             error          = '0;
     logic signed [COMMAND_WIDTH-1:0]            command        = '0;
@@ -100,8 +102,100 @@ module tb_debug_module;
         end
 
         // Check setpoint display
+        for (int s = -32768; s <= 32767; s++) begin
+            setpoint = POSITION_WIDTH'(s);
+            display_switch = 1'b0;
+            debug_switch = 2'b01;
+            repeat (3) @(posedge clk); #1;
+            if (s > 0) begin
+                expected_setpoint = (s * DEGREES_PER_REV) / COUNTS_PER_REV;
+            end else begin
+                expected_setpoint = (-s * DEGREES_PER_REV) / COUNTS_PER_REV;
+            end
 
-        //Check error display
+            if (expected_setpoint > 999) begin
+                expected_setpoint = 999;
+            end
+
+            if (mag_out !== (POSITION_WIDTH+1)'(expected_setpoint)) begin
+                errors++;
+                if (errors <= 10)
+                    $display("FAIL setpoint %0d: mag_out = %0d, expected %0d",
+                             s, mag_out, expected_setpoint);
+            end
+
+            if (s >= 0 && sign_out !== 1'b0) begin
+                errors++;
+                if (errors <= 10)
+                    $display("FAIL setpoint %0d: sign_out = %0d, expected %0d",
+                             s, sign_out, 1'b0);
+            end
+            if (s < 0 && sign_out !== 1'b1) begin
+                errors++;
+                if (errors <= 10)
+                    $display("FAIL setpoint %0d: sign_out = %0d, expected %0d",
+                             s, sign_out, 1'b1);
+            end
+            
+            if (sign_out == 0 && digit_blank !== 4'b1000) begin
+                errors++;
+                if (errors <= 10)
+                    $display("FAIL digit is enabled for positive");
+            end
+            if (sign_out == 1 && digit_blank !== 4'b0000) begin
+                errors++;
+                if (errors <= 10)
+                    $display("FAIL digit is blanked for negative");
+            end
+        end
+
+        // Check error display
+        for (int e = -65536; e <= 65535; e++) begin
+            error = (POSITION_WIDTH+1)'(e);
+            display_switch = 1'b0;
+            debug_switch = 2'b10;
+            repeat (3) @(posedge clk); #1;
+            if (e > 0) begin
+                expected_error = (e * DEGREES_PER_REV) / COUNTS_PER_REV;
+            end else begin
+                expected_error = (-e * DEGREES_PER_REV) / COUNTS_PER_REV;
+            end
+
+            if (expected_error > 999) begin
+                expected_error = 999;
+            end
+
+            if (mag_out !== (POSITION_WIDTH+1)'(expected_error)) begin
+                errors++;
+                if (errors <= 10)
+                    $display("FAIL error %0d: mag_out = %0d, expected %0d",
+                             e, mag_out, expected_error);
+            end
+
+            if (e >= 0 && sign_out !== 1'b0) begin
+                errors++;
+                if (errors <= 10)
+                    $display("FAIL error %0d: sign_out = %0d, expected %0d",
+                             e, sign_out, 1'b0);
+            end
+            if (e < 0 && sign_out !== 1'b1) begin
+                errors++;
+                if (errors <= 10)
+                    $display("FAIL error %0d: sign_out = %0d, expected %0d",
+                             e, sign_out, 1'b1);
+            end
+            
+            if (sign_out == 0 && digit_blank !== 4'b1000) begin
+                errors++;
+                if (errors <= 10)
+                    $display("FAIL digit is enabled for positive");
+            end
+            if (sign_out == 1 && digit_blank !== 4'b0000) begin
+                errors++;
+                if (errors <= 10)
+                    $display("FAIL digit is blanked for negative");
+            end
+        end
 
         // Check command display
         for (int c = -255; c <= 255; c++) begin
