@@ -50,13 +50,13 @@ module setpoint_sequence
         end
     end
 
-    always_comb begin
+    always_ff @(posedge clk) begin
         case (sp)
-            2'b00:   setpoint = sp1;
-            2'b01:   setpoint = sp2;
-            2'b10:   setpoint = sp3;
-            2'b11:   setpoint = sp4;
-            default: setpoint = '0;
+            2'b00:   setpoint <= sp1;
+            2'b01:   setpoint <= sp2;
+            2'b10:   setpoint <= sp3;
+            2'b11:   setpoint <= sp4;
+            default: setpoint <= '0;
         endcase
     end
 
