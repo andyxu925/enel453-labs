@@ -43,7 +43,7 @@ module control_loop_subsystem
     );
 
     // ADDED FOR FINAL PROJECT E4
-    logic signed [IN_WIDTH:0] error;
+    logic signed [POSITION_WIDTH:0] error;
     logic signed [(POSITION_WIDTH + KP_WIDTH + 1):0] p_action;
     logic signed [(POSITION_WIDTH + KP_WIDTH + 1):0] i_action;
 
