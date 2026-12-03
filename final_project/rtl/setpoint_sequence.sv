@@ -39,7 +39,7 @@ module setpoint_sequence
     end
 
     always_ff @(posedge clk) begin
-        if (reset) begin
+        if (reset || (sq_pressed && !running)) begin
             sp <= '0;
         end else begin
             if (running && sequence_tick) begin
