@@ -5,8 +5,8 @@ module integrator
     parameter int KI_WIDTH  = 4,
     parameter int FRAC_BITS = 0,
     parameter int OUT_WIDTH = IN_WIDTH + KI_WIDTH + 2,
-    parameter int OUT_MAX   =  (2**(OUT_WIDTH - 1)) - 1,
-    parameter int OUT_MIN   = -(2**(OUT_WIDTH - 1))
+    parameter int OUT_MAX   =  (2**(OUT_WIDTH - 1)) - 1, // +255
+    parameter int OUT_MIN   = -(2**(OUT_WIDTH - 1))      // -255
 ) (
     input  logic                        clk,
     input  logic                        reset,
@@ -45,7 +45,11 @@ module integrator
         if (reset) begin
             accum <= '0;
         end else if (sample_tick) begin
-            accum <= accum + error;
+            if (ki == '0) begin 
+                accum <= '0;
+            end else if (!((wide >= LIMIT_HIGH && error > 0) || (wide <= LIMIT_LOW && error < 0))) begin
+                accum <= accum + error;
+            end
         end
     end
 
