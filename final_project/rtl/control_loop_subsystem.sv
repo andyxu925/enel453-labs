@@ -59,6 +59,8 @@ module control_loop_subsystem
     );
 
     setpoint_mux SETPOINT_MUX (
+        .clk(clk),
+        .reset(reset),
         .s1(setpoint_control_out),
         .s2(setpoint_sequence_out),
         .sel(running),
