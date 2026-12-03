@@ -250,7 +250,8 @@ module disk_top
     assign led[7:4]   = 4'b0000;      // unused
     assign led[8]     = encoder_a;    // encoder channel A (flickers when turning)
     assign led[9]     = encoder_b;    // encoder channel B (flickers when turning)
-    assign led[12:10] = 3'b000;       // unused
+    assign led[10]    = seq_running;
+    assign led[12:11] = 2'b00;       // unused
     assign led[13]    = motor_in2;    // motor driving in reverse
     assign led[14]    = motor_in1;    // motor driving forward
     assign led[15]    = arm;          // motor armed
