@@ -9,7 +9,9 @@ module debounce_subsystem
     input  logic step_up_button,
     output logic step_up,
     input  logic step_down_button,
-    output logic step_down
+    output logic step_down,
+    input  logic sequence_button,
+    output logic seq_sync
 );
 
     // Step-up button (btnR).
@@ -32,6 +34,17 @@ module debounce_subsystem
         .reset(reset),                // synchronous reset
         .button(step_down_button),    // raw btnL
         .result(step_down)            // debounced: 1 while held
+    );
+
+    // Setpoint sequence button (btnU).
+    debounce #(
+        .CLK_FREQ(CLK_FREQ),          // system clock frequency, Hz
+        .STABLE_TIME_MS(DEBOUNCE_MS)  // button must be steady this long
+    ) SEQ_DEBOUNCE (
+        .clk(clk),                    // system clock
+        .reset(reset),                // synchronous reset
+        .button(sequence_button),     // raw btnL
+        .result(seq_sync)             // debounced: 1 while held
     );
 
 endmodule

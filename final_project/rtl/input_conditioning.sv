@@ -13,6 +13,7 @@ module input_conditioning
     input  logic arm_switch,
     input  logic step_up_button,
     input  logic step_down_button,
+    input  logic sequence_button,
     output logic reset,
     output logic encoder_a,
     output logic encoder_b,
@@ -20,7 +21,8 @@ module input_conditioning
     output logic display,
     output logic arm,
     output logic step_up,
-    output logic step_down
+    output logic step_down,
+    output logic seq_sync
 );
 
     synchronizer_subsystem SYNCHRONIZER (
@@ -48,7 +50,9 @@ module input_conditioning
         .step_up_button     (step_up_button),
         .step_up            (step_up),
         .step_down_button   (step_down_button),
-        .step_down          (step_down)
+        .step_down          (step_down),
+        .sequence_button    (sequence_button),
+        .seq_sync           (seq_sync)
     );
 
 endmodule
