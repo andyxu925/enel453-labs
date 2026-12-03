@@ -16,10 +16,10 @@ module debug_module
 
     localparam int REV_BITS  = $clog2(COUNTS_PER_REV);
 
-    logic [16:0] sp_abs_r,  e_abs_r,  cmd_abs_r;
+    logic [31:0] sp_abs_r,  e_abs_r,  cmd_abs_r;
     logic        sp_neg_r,  e_neg_r,  cmd_neg_r;
-    logic [16:0] sp_deg,    e_deg,    cmd_per;
-    logic [16:0] sp_mag_r,  e_mag_r,  cmd_mag_r;
+    logic [31:0] sp_deg,    e_deg,    cmd_per;
+    logic [31:0] sp_mag_r,  e_mag_r,  cmd_mag_r;
     logic        sp_sign_r, e_sign_r, cmd_sign_r;
 
     always_ff @(posedge clk) begin
