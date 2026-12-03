@@ -43,7 +43,7 @@ module control_loop_subsystem
     );
 
     // ADDED FOR FINAL PROJECT E4
-    logic signed [POSITION_WIDTH:0] error;
+    logic signed [POSITION_WIDTH:0]                  error;
     logic signed [(POSITION_WIDTH + KP_WIDTH + 1):0] p_action;
     logic signed [(POSITION_WIDTH + KP_WIDTH + 1):0] i_action;
 
@@ -66,8 +66,8 @@ module control_loop_subsystem
         .reference(setpoint),         // desired position, counts
         .measured(position),          // measured position, counts
         .kp(kp),                      // gain from sw[3:0]
-        .error(error),                     // setpoint - position: not needed here
-        .p_action(p_action)            // -255 (full reverse) to +255 (full forward)
+        .error(error),                // setpoint - position: not needed here
+        .p_action(p_action)           // -255 (full reverse) to +255 (full forward)
     );
 
     integrator I (
@@ -75,6 +75,7 @@ module control_loop_subsystem
         .reset(reset),
         .sample_tick(control_tick),
         .error(error),
+        .anti_windup(anti_windup),
         .ki(ki),
         .i_action(i_action)
     );
