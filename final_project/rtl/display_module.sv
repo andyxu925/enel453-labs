@@ -1,6 +1,6 @@
 `timescale 1ns / 1ps
 //==============================================================================
-// Module: display_switch
+// Module: display_module
 //
 // Purpose
 //   Selects between raw encoder counts within one revolution (0 to 2047) and
@@ -60,7 +60,7 @@
 //   count_in_rev    : unsigned position modulo one revolution, width REV_BITS
 //==============================================================================
 
-module display_switch
+module display_module
     import disk_pkg::*;
 (
     input  logic signed [POSITION_WIDTH-1:0]            position,
