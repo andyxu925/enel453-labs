@@ -126,6 +126,7 @@ module disk_top
     input  logic                 reset_button,
     input  logic                 step_up_button,
     input  logic                 step_down_button,
+    input  logic                 sequence_button,
     input  logic [KP_WIDTH-1:0]  kp_switches,
     input  logic                 display_switch,
     input  logic                 arm_switch,
@@ -154,8 +155,10 @@ module disk_top
     logic                             arm;
     logic                             step_up;
     logic                             step_down;
+    logic                             seq_sync;
     logic                             control_tick;
     logic                             pwm_tick;
+    logic                             seq_tick;
     logic signed [POSITION_WIDTH-1:0] position;
 
 
@@ -184,9 +187,12 @@ module disk_top
         .step_up_button(step_up_button),
         .step_up(step_up),
         .step_down_button(step_down_button),
-        .step_down(step_down)
+        .step_down(step_down),
+        .sequence_button(sequence_button),
+        .seq_sync(seq_sync)
     );
 
+    logic seq_running;
     //--------------------------------------------------------------------------
     // Clock-enable pulses
     //--------------------------------------------------------------------------
@@ -196,8 +202,10 @@ module disk_top
     ) DOWNCOUNTER (
         .clk(clk),
         .reset(reset),
+        .seq_running(seq_running),
         .control_tick(control_tick),
-        .pwm_tick(pwm_tick)
+        .pwm_tick(pwm_tick),
+        .seq_tick(seq_tick)
     );
 
     //--------------------------------------------------------------------------
@@ -210,14 +218,17 @@ module disk_top
         .encoder_b      (encoder_b),
         .step_up        (step_up),
         .step_down      (step_down),
+        .seq_button     (seq_sync),
         .control_tick   (control_tick),
         .kp             (kp),
         .arm            (arm),
         .pwm_tick       (pwm_tick),
+        .seq_tick       (seq_tick),
         .motor_en       (motor_en),
         .motor_in1      (motor_in1),
         .motor_in2      (motor_in2),
-        .position_output(position)
+        .position_output(position),
+        .running(seq_running)
     );
 
     //--------------------------------------------------------------------------
