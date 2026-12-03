@@ -4,7 +4,7 @@ module integrator
     parameter int IN_WIDTH  = 16,
     parameter int KI_WIDTH  = 4,
     parameter int FRAC_BITS = 0,
-    parameter int OUT_WIDTH = IN_WIDTH + KP_WIDTH + 2,
+    parameter int OUT_WIDTH = IN_WIDTH + KI_WIDTH + 2,
     parameter int OUT_MAX   =  (2**(OUT_WIDTH - 1)) - 1,
     parameter int OUT_MIN   = -(2**(OUT_WIDTH - 1))
 ) (
@@ -17,7 +17,7 @@ module integrator
 );
 
     // error needs one bit more than its inputs; product is error x (kp plus a sign bit).
-    localparam int PRODUCT_WIDTH = IN_WIDTH + 1 + KP_WIDTH + 1;            // 22 for the disk
+    localparam int PRODUCT_WIDTH = IN_WIDTH + 1 + KI_WIDTH + 1;            // 22 for the disk
     // The limits are compared at a width that holds both the product and the limits.
     localparam int CMP_WIDTH = (OUT_WIDTH > PRODUCT_WIDTH) ? OUT_WIDTH : PRODUCT_WIDTH;
     localparam logic signed [CMP_WIDTH-1:0] LIMIT_HIGH = CMP_WIDTH'(OUT_MAX);
@@ -33,7 +33,7 @@ module integrator
     // (If one operand were left unsigned, SystemVerilog would treat the WHOLE
     // multiply as unsigned, and negative errors would come out as huge
     // positive numbers.)
-    assign product = error * $signed({1'b0, ki});
+    assign product = accum * $signed({1'b0, ki});
 
     // Undo the fixed-point scaling of the gain (no change when FRAC_BITS = 0).
     assign scaled = product >>> FRAC_BITS;
