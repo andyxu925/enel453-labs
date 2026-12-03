@@ -5,8 +5,8 @@ module integrator
     parameter int KI_WIDTH  = 4,
     parameter int FRAC_BITS = 0,
     parameter int OUT_WIDTH = IN_WIDTH + KI_WIDTH + 2,
-    parameter int OUT_MAX   =  (2**(OUT_WIDTH - 1)) - 1, // +255
-    parameter int OUT_MIN   = -(2**(OUT_WIDTH - 1))      // -255
+    parameter int OUT_MAX   = 255  // (2**(OUT_WIDTH - 1)) - 1,  // +255
+    parameter int OUT_MIN   = -255 // -(2**(OUT_WIDTH - 1))      // -255
 ) (
     input  logic                        clk,
     input  logic                        reset,
@@ -26,7 +26,7 @@ module integrator
     logic signed [PRODUCT_WIDTH-1:0] product;
     logic signed [PRODUCT_WIDTH-1:0] scaled;
     logic signed [CMP_WIDTH-1:0]     wide;
-    logic signed [CMP_WIDTH:0]       accum;
+    logic signed [IN_WIDTH:0]       accum;
 
     // ki is unsigned. Putting a 0 in front of it ({1'b0, ki}) and marking it
     // $signed makes it a positive signed number, so this is a signed multiply.
@@ -47,7 +47,7 @@ module integrator
         end else if (sample_tick) begin
             if (ki == '0) begin 
                 accum <= '0;
-            end else if (!((wide >= LIMIT_HIGH && error > 0) || (wide <= LIMIT_LOW && error < 0))) begin
+            end else if (!(((wide >= LIMIT_HIGH && error > 0) || (wide <= LIMIT_LOW && error < 0)))) begin
                 accum <= accum + error;
             end
         end
