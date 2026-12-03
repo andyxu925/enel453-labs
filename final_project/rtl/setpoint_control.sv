@@ -62,6 +62,8 @@ module setpoint_control
     input  logic                             reset,
     input  logic                             step_up,
     input  logic                             step_down,
+    input  logic                             load,
+    input  logic signed [POSITION_WIDTH-1:0] load_sp,
     output logic signed [POSITION_WIDTH-1:0] setpoint
 );
 
@@ -90,6 +92,8 @@ module setpoint_control
     always_ff @(posedge clk) begin
         if (reset)
             setpoint <= '0;
+        else if (load)
+            setpoint <= load_sp;
         else if (up_pressed)
             setpoint <= setpoint + STEP_SIZE;
         else if (down_pressed)

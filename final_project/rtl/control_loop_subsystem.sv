@@ -40,8 +40,10 @@ module control_loop_subsystem
     setpoint_control SETPOINT_CONTROL (
         .clk(clk),                                // system clock
         .reset(reset),                            // synchronous reset: setpoint = 0
-        .step_up(step_up),                        // debounced btnR
-        .step_down(step_down),                    // debounced btnL
+        .step_up(step_up && !running),            // debounced btnR
+        .step_down(step_down && !running),        // debounced btnL
+        .load(running),                           // ADDED for final project, E2
+        .load_sp(setpoint_sequence_out),          // ADDED for final project, E2
         .setpoint(setpoint_control_out)           // MODIFIED for final project, E2, (desired position, counts)
     );
     // Routed to internal signal to mux between control and sequence
