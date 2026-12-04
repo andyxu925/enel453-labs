@@ -126,7 +126,7 @@ module disk_top
     input  logic                 reset_button,
     input  logic                 step_up_button,
     input  logic                 step_down_button,
-    input  logic                 sequence_button,
+    input  logic                 sequence_button,  // ADDED for final project, E2
     input  logic [KP_WIDTH-1:0]  kp_switches,
     input  logic                 display_switch,
     input  logic [1:0]           debug_switch,
@@ -156,10 +156,10 @@ module disk_top
     logic                             arm;
     logic                             step_up;
     logic                             step_down;
-    logic                             seq_sync;
+    logic                             seq_sync;     // ADDED for final project, E2
     logic                             control_tick;
     logic                             pwm_tick;
-    logic                             seq_tick;
+    logic                             seq_tick;     // ADDED for final project, E2
     logic signed [POSITION_WIDTH-1:0] position;
     logic signed [POSITION_WIDTH-1:0] setpoint;
     logic signed [POSITION_WIDTH:0]   error;
@@ -192,11 +192,11 @@ module disk_top
         .step_up(step_up),
         .step_down_button(step_down_button),
         .step_down(step_down),
-        .sequence_button(sequence_button),
-        .seq_sync(seq_sync)
+        .sequence_button(sequence_button),   // ADDED for final project, E2
+        .seq_sync(seq_sync)                  // ADDED for final project, E2
     );
 
-    logic seq_running;
+    logic seq_running; // ADDED for final project, E2
     //--------------------------------------------------------------------------
     // Clock-enable pulses
     //--------------------------------------------------------------------------
@@ -206,10 +206,10 @@ module disk_top
     ) DOWNCOUNTER (
         .clk(clk),
         .reset(reset),
-        .seq_running(seq_running),
+        .seq_running(seq_running),   // ADDED for final project, E2
         .control_tick(control_tick),
         .pwm_tick(pwm_tick),
-        .seq_tick(seq_tick)
+        .seq_tick(seq_tick)          // ADDED for final project, E2
     );
 
     //--------------------------------------------------------------------------
@@ -222,17 +222,17 @@ module disk_top
         .encoder_b      (encoder_b),
         .step_up        (step_up),
         .step_down      (step_down),
-        .seq_button     (seq_sync),
+        .seq_button     (seq_sync),     // ADDED for final project, E2
         .control_tick   (control_tick),
         .kp             (kp),
         .arm            (arm),
         .pwm_tick       (pwm_tick),
-        .seq_tick       (seq_tick),
+        .seq_tick       (seq_tick),     // ADDED for final project, E2
         .motor_en       (motor_en),
         .motor_in1      (motor_in1),
         .motor_in2      (motor_in2),
         .position_output(position),
-        .running(seq_running),
+        .running(seq_running),          // ADDED for final project, E2
         .setpoint_output(setpoint),
         .error_output   (error),
         .command_output (command)
@@ -261,8 +261,8 @@ module disk_top
     assign led[7:4]   = 4'b0000;      // unused
     assign led[8]     = encoder_a;    // encoder channel A (flickers when turning)
     assign led[9]     = encoder_b;    // encoder channel B (flickers when turning)
-    assign led[10]    = seq_running;
-    assign led[12:11] = 2'b00;       // unused
+    assign led[10]    = seq_running;  // ADDED for final project, E2
+    assign led[12:11] = 2'b00;        // unused
     assign led[13]    = motor_in2;    // motor driving in reverse
     assign led[14]    = motor_in1;    // motor driving forward
     assign led[15]    = arm;          // motor armed

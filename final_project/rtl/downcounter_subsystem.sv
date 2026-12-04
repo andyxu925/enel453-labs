@@ -3,14 +3,14 @@ module downcounter_subsystem
 #(
     parameter int CTRL_PERIOD = CLK_FREQ_HZ / CONTROL_FREQ_HZ,
     parameter int PWM_TICK_PERIOD = CLK_FREQ_HZ / (PWM_FREQ_HZ * COMMAND_MAX),
-    parameter int SEQ_TICK_PERIOD = (CLK_FREQ_HZ / 1000) * 2000
+    parameter int SEQ_TICK_PERIOD = (CLK_FREQ_HZ / 1000) * 2000                // ADDED for final project, E2
 ) (
     input  logic clk,
     input  logic reset,
-    input  logic seq_running,
+    input  logic seq_running,  // ADDED for final project, E2
     output logic control_tick,
     output logic pwm_tick,
-    output logic seq_tick
+    output logic seq_tick      // ADDED for final project, E2
 );
 
     // 100 Hz pulse: tells the controller when to take a sample.
@@ -33,6 +33,7 @@ module downcounter_subsystem
         .zero(pwm_tick)               // one-cycle pulse every 39 cycles
     );
 
+    // ADDED for final project, E2
     // 2 s pulse: tells the setpoint sequence to update.
     downcounter #(
         .PERIOD(SEQ_TICK_PERIOD)

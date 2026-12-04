@@ -7,17 +7,17 @@ module control_loop_subsystem
     input  logic                                encoder_b,
     input  logic                                step_up,
     input  logic                                step_down,
-    input  logic                                seq_button,   // ADDED for final project, E2
+    input  logic                                seq_button,      // ADDED for final project, E2
     input  logic                                control_tick,
     input  logic        [KP_WIDTH-1:0]          kp,
     input  logic                                arm,
     input  logic                                pwm_tick,
-    input  logic                                seq_tick,     // ADDED for final project, E2
+    input  logic                                seq_tick,        // ADDED for final project, E2
     output logic                                motor_en,
     output logic                                motor_in1,
     output logic                                motor_in2,
     output logic signed [POSITION_WIDTH-1:0]    position_output,
-    output logic                                running,
+    output logic                                running,         // ADDED for final project, E2
     output logic signed [POSITION_WIDTH-1:0]    setpoint_output,
     output logic signed [POSITION_WIDTH:0]      error_output,
     output logic signed [COMMAND_WIDTH-1:0]     command_output
@@ -43,13 +43,12 @@ module control_loop_subsystem
     setpoint_control SETPOINT_CONTROL (
         .clk(clk),                                // system clock
         .reset(reset),                            // synchronous reset: setpoint = 0
-        .step_up(step_up && !running),            // debounced btnR
-        .step_down(step_down && !running),        // debounced btnL
+        .step_up(step_up && !running),            // ADDED for final project, E2 (gate changing setpoint to when not running seq, debounced btnR)
+        .step_down(step_down && !running),        // ADDED for final project, E2 (gate changing setpoint to when not running seq, debounced btnL)
         .load(running),                           // ADDED for final project, E2
         .load_sp(setpoint_sequence_out),          // ADDED for final project, E2
-        .setpoint(setpoint_control_out)           // MODIFIED for final project, E2, (desired position, counts)
+        .setpoint(setpoint_control_out)           // MODIFIED for final project, E2, (routed to internal signal to mux between control and sequence, desired position, counts)
     );
-    // Routed to internal signal to mux between control and sequence
 
     // ADDED for final project, E2
     setpoint_sequence SETPOINT_SEQUENCE (
@@ -61,6 +60,7 @@ module control_loop_subsystem
         .running(running)
     );
 
+    // ADDED for final project, E2
     setpoint_mux SETPOINT_MUX (
         .clk(clk),
         .reset(reset),
