@@ -1,3 +1,48 @@
+`timescale 1ns / 1ps
+//==============================================================================
+// Module: debug_module
+//
+// Purpose
+//   Prepares magnitude, sign, and 4-digit blanking outputs for the debug
+//   display based on `debug_switch`. It converts signed `setpoint` and `error`
+//   values from encoder counts into degrees (clamped to 999), scales signed
+//   `command` magnitude into percentage units, and passes through `display_data`
+//   when selected. Pipeline stages register inputs, compute conversions, and
+//   latch the selected display outputs.
+//
+// Constants (from disk_pkg)
+//   COUNTS_PER_REV  : encoder counts per full revolution
+//   POSITION_WIDTH  : width of position/setpoint signals
+//   COMMAND_WIDTH   : width of signed command input
+//   DEGREES_PER_REV : degrees per full revolution (e.g., 360)
+//
+// Local parameters
+//   REV_BITS        : bit width needed to represent COUNTS_PER_REV
+//
+// Inputs
+//   clk            : 100 MHz system clock
+//   reset          : sync active-high reset; clears outputs (`digit_blank` = 4'b1000)
+//   display_switch : selects blanking mode in `debug_switch == 2'b00`
+//   display_data   : raw position/display value for `debug_switch == 2'b00`
+//   setpoint       : signed target position in encoder counts
+//   error          : signed position error in encoder counts
+//   command        : signed control command value
+//   debug_switch   : selects output source (00: display_data, 01: setpoint deg,
+//                    10: error deg, 11: command scaled)
+//
+// Outputs
+//   mag_out        : unsigned magnitude sent to the display
+//   sign_out       : sign indicator for the selected signal (1 when negative)
+//   digit_blank    : 4-bit display blanking control
+//
+// Internal signals
+//   sp_abs_r, e_abs_r, cmd_abs_r : registered magnitudes of inputs
+//   sp_neg_r, e_neg_r, cmd_neg_r : registered negative-sign flags
+//   sp_deg, e_deg, cmd_per       : combinational converted degree and command values
+//   sp_mag_r, e_mag_r, cmd_mag_r : registered converted magnitudes
+//   sp_sign_r, e_sign_r, cmd_sign_r : registered sign bits aligned with converted mags
+//==============================================================================
+
 module debug_module
     import disk_pkg::*;
 (
