@@ -11,7 +11,7 @@ module setpoint_mux
 
     always_ff @(posedge clk) begin
         if (reset) begin
-            sp_out = '0;
+            sp_out <= '0;
         end
         else begin
             case (sel)
