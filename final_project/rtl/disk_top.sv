@@ -129,7 +129,7 @@ module disk_top
     input  logic                 sequence_button,  // ADDED for final project, E2
     input  logic [KP_WIDTH-1:0]  kp_switches,
     input  logic                 display_switch,
-    input  logic [1:0]           debug_switch,
+    input  logic [1:0]           debug_switch,     // ADDED for final project, E1
     input  logic                 arm_switch,
     input  logic                 ch_a,
     input  logic                 ch_b,
@@ -161,9 +161,9 @@ module disk_top
     logic                             pwm_tick;
     logic                             seq_tick;     // ADDED for final project, E2
     logic signed [POSITION_WIDTH-1:0] position;
-    logic signed [POSITION_WIDTH-1:0] setpoint;
-    logic signed [POSITION_WIDTH:0]   error;
-    logic signed [COMMAND_WIDTH-1:0]  command;
+    logic signed [POSITION_WIDTH-1:0] setpoint;     // ADDED for final project, E1
+    logic signed [POSITION_WIDTH:0]   error;        // ADDED for final project, E1
+    logic signed [COMMAND_WIDTH-1:0]  command;      // ADDED for final project, E1
 
 
 
@@ -233,9 +233,9 @@ module disk_top
         .motor_in2      (motor_in2),
         .position_output(position),
         .running(seq_running),          // ADDED for final project, E2
-        .setpoint_output(setpoint),
-        .error_output   (error),
-        .command_output (command)
+        .setpoint_output(setpoint),     // ADDED for final project, E1
+        .error_output   (error),        // ADDED for final project, E1
+        .command_output (command)       // ADDED for final project, E1
     );
 
     //--------------------------------------------------------------------------
@@ -246,10 +246,10 @@ module disk_top
         .reset(reset),
         .position(position),
         .display_switch(display),
-        .setpoint(setpoint),
-        .error(error),
-        .command(command),
-        .debug_switch(debug_switch),
+        .setpoint(setpoint),         // ADDED for final project, E1
+        .error(error),               // ADDED for final project, E1
+        .command(command),           // ADDED for final project, E1
+        .debug_switch(debug_switch), // ADDED for final project, E1
         .CA(CA), .CB(CB), .CC(CC), .CD(CD), .CE(CE), .CF(CF), .CG(CG), .DP(DP),
         .AN1(AN1), .AN2(AN2), .AN3(AN3), .AN4(AN4)
     );

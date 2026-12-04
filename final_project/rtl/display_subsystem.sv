@@ -5,10 +5,10 @@ module display_subsystem
     input  logic                             reset,
     input  logic signed [POSITION_WIDTH-1:0] position,
     input  logic                             display_switch,
-    input  logic signed [POSITION_WIDTH-1:0] setpoint,
-    input  logic signed [POSITION_WIDTH:0]   error,
-    input  logic signed [COMMAND_WIDTH-1:0]  command,
-    input  logic        [1:0]                debug_switch,
+    input  logic signed [POSITION_WIDTH-1:0] setpoint,       // ADDED for final project, E1
+    input  logic signed [POSITION_WIDTH:0]   error,          // ADDED for final project, E1
+    input  logic signed [COMMAND_WIDTH-1:0]  command,        // ADDED for final project, E1
+    input  logic        [1:0]                debug_switch,   // ADDED for final project, E1
     output logic                             CA,
     output logic                             CB,
     output logic                             CC,
@@ -29,8 +29,8 @@ module display_subsystem
     logic [REV_BITS-1:0]        display_data;
     logic [15:0]                display_bcd;
     logic [3:0]                 digit_blank;
-    logic [POSITION_WIDTH-1:0]  mag_out;
-    logic                       sign_out;
+    logic [POSITION_WIDTH-1:0]  mag_out;     // ADDED for final project, E1
+    logic                       sign_out;    // ADDED for final project, E1
 
     position_to_degrees POSITION_TO_DEGREES (
         .position       (position),
@@ -45,6 +45,7 @@ module display_subsystem
         .digit_blank    ()
     );
 
+    // ADDED for final project, E1
     debug_module DEBUG_MODULE (
         .clk            (clk),
         .reset          (reset),
