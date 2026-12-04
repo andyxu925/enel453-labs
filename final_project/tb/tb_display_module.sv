@@ -1,13 +1,13 @@
 `timescale 1ns / 1ps
 //==============================================================================
-// Testbench: tb_display_switch
+// Testbench: tb_display_module
 //
 // Tries every 16-bit position, -32,768 to +32,767, and compares the result
 // with degrees = (position modulo 2048) x 360 / 2048, rounded down.
 // Prints PASS or FAIL.
 //==============================================================================
 
-module tb_display_switch;
+module tb_display_module;
 
     import disk_pkg::*;    // COUNTS_PER_REV, POSITION_WIDTH, DEGREES_WIDTH
 
@@ -25,7 +25,7 @@ module tb_display_switch;
         .degrees(degrees)
     );
 
-    display_switch DUT (
+    display_module DUT (
         .position(position),
         .degrees(degrees),
         .display_switch(display_switch),
@@ -73,8 +73,8 @@ module tb_display_switch;
             end
         end
 
-        if (errors == 0) $display("PASS tb_display_switch");
-        else             $display("FAIL tb_display_switch: %0d errors", errors);
+        if (errors == 0) $display("PASS tb_display_module");
+        else             $display("FAIL tb_display_module: %0d errors", errors);
         $finish;
     end
 
