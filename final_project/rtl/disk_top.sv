@@ -153,6 +153,7 @@ module disk_top
     logic                             encoder_b;
     logic        [KP_WIDTH-1:0]       kp;
     logic                             display;
+    logic        [1:0]                debug;        // ADDED for final project, E1
     logic                             arm;
     logic                             step_up;
     logic                             step_down;
@@ -186,6 +187,8 @@ module disk_top
         .kp(kp),
         .display_switch(display_switch),
         .display(display),
+        .debug_switch(debug_switch),
+        .debug(debug),
         .arm_switch(arm_switch),
         .arm(arm),
         .step_up_button(step_up_button),
@@ -249,7 +252,7 @@ module disk_top
         .setpoint(setpoint),         // ADDED for final project, E1
         .error(error),               // ADDED for final project, E1
         .command(command),           // ADDED for final project, E1
-        .debug_switch(debug_switch), // ADDED for final project, E1
+        .debug_switch(debug), // ADDED for final project, E1
         .CA(CA), .CB(CB), .CC(CC), .CD(CD), .CE(CE), .CF(CF), .CG(CG), .DP(DP),
         .AN1(AN1), .AN2(AN2), .AN3(AN3), .AN4(AN4)
     );

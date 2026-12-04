@@ -10,6 +10,7 @@ module input_conditioning
     input  logic ch_b,
     input  logic [KP_WIDTH-1:0] kp_switches,
     input  logic display_switch,
+    input  logic [1:0] debug_switch,
     input  logic arm_switch,
     input  logic step_up_button,
     input  logic step_down_button,
@@ -19,6 +20,7 @@ module input_conditioning
     output logic encoder_b,
     output logic [KP_WIDTH-1:0] kp,
     output logic display,
+    output logic [1:0] debug,
     output logic arm,
     output logic step_up,
     output logic step_down,
@@ -37,6 +39,8 @@ module input_conditioning
         .kp              (kp),
         .display_switch  (display_switch),
         .display         (display),
+        .debug_switch    (debug_switch),
+        .debug           (debug),
         .arm_switch      (arm_switch),
         .arm             (arm)
     );

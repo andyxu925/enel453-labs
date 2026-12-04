@@ -12,6 +12,8 @@ module synchronizer_subsystem
     output logic [KP_WIDTH-1:0]   kp,
     input  logic                  display_switch,
     output logic                  display,
+    input  logic [1:0]            debug_switch,
+    output logic [1:0]            debug,
     input  logic                  arm_switch,
     output logic                  arm
 );
@@ -60,6 +62,15 @@ module synchronizer_subsystem
         .clk(clk),
         .d(display_switch),
         .q(display)
+    );
+
+    // Debug switch
+    synchronizer #(
+        .WIDTH(2)
+    ) DEBUG_SYNC (
+        .clk(clk),
+        .d(debug_switch),
+        .q(debug)
     );
 
     // Arm switch.
